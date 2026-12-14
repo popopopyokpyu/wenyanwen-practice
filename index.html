@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF8F3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>山东专升本 · 文言文刷题本</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-home" class="icon-btn" aria-label="返回目录" title="返回篇目目录" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="brand">
+          <span class="seal-tag">鲁升本</span>
+          <span id="topbar-title" class="brand-title">文言文刷题本</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-font" class="chip-btn" title="调节字号">A+</button>
+        <button id="btn-settings" class="icon-btn" aria-label="练习设置" title="练习设置">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 首页：篇目与模式选择 -->
+    <main id="view-home" class="view-container">
+      <!-- 考纲提示与统计卡 -->
+      <section class="hero-card">
+        <div class="hero-top">
+          <div>
+            <p class="hero-eyebrow">山东专升本 · 大学语文 · 新考纲适配</p>
+            <h1 class="hero-title">文言文专项刷题</h1>
+          </div>
+          <div class="hero-badge">已删2篇旧纲</div>
+        </div>
+        <p class="hero-note">
+          已按最新考纲剔除《邹忌讽齐王纳谏》《秋水》，保留 <strong>10 篇</strong>重点课文，共 <strong id="stat-total-q">167</strong> 句训练题 · <strong id="stat-total-w">0</strong> 个考点词 · <strong id="stat-total-e">31</strong> 道历年真题。
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num" id="stat-practiced">0</span>
+            <span class="stat-label">已练考点</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-accuracy">--</span>
+            <span class="stat-label">正确率</span>
+          </div>
+          <div class="stat-box stat-box-warn">
+            <span class="stat-num" id="stat-wrong">0</span>
+            <span class="stat-label">错题本</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 默认刷题模式选择 -->
+      <section class="mode-selector-card">
+        <div class="section-header">
+          <h2>选择练习模式</h2>
+          <span class="section-sub">练习中可随时切换</span>
+        </div>
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="choice" role="tab">
+            <span class="mode-icon">◉</span>
+            <span class="mode-name">选择题模式</span>
+            <span class="mode-desc">四选一速刷 · 单手友好</span>
+          </button>
+          <button class="mode-tab" data-mode="fill" role="tab">
+            <span class="mode-icon">✎</span>
+            <span class="mode-name">填空题模式</span>
+            <span class="mode-desc">手打释义 · 智能判分</span>
+          </button>
+        </div>
+
+        <div class="quick-actions">
+          <button id="btn-start-all-random" class="btn-primary">
+            随机混刷全部 10 篇
+          </button>
+          <button id="btn-start-wrong" class="btn-secondary">
+            错题本重练 (<span id="wrong-btn-count">0</span>)
+          </button>
+          <button id="btn-start-exams" class="btn-outline">
+            历年真题翻译 (<span id="exam-btn-count">31</span>)
+          </button>
+        </div>
+      </section>
+
+      <!-- 按篇目练习 -->
+      <section class="lessons-section">
+        <div class="section-header">
+          <h2>历史散文</h2>
+          <span class="section-sub">6 篇 · 《左传》《国语》《战国策》</span>
+        </div>
+        <div id="list-history" class="lesson-grid"></div>
+
+        <div class="section-header" style="margin-top: 22px;">
+          <h2>诸子散文</h2>
+          <span class="section-sub">4 篇 · 《论语》《庄子》《孟子》</span>
+        </div>
+        <div id="list-zhuzi" class="lesson-grid"></div>
+      </section>
+
+      <footer class="home-footer">
+        所有进度与错题自动保存在本机浏览器 · 考纲新增《庖丁解牛》《许行》待补充题库
+      </footer>
+    </main>
+
+    <!-- 练习视图 -->
+    <main id="view-practice" class="view-container practice-view" hidden>
+      <!-- 顶部模式切换条 + 进度 -->
+      <div class="practice-subbar">
+        <div class="segmented-control" id="practice-mode-switch">
+          <button class="seg-btn active" data-mode="choice">选择模式</button>
+          <button class="seg-btn" data-mode="fill">填空模式</button>
+          <button class="seg-btn" data-mode="exam">真题翻译</button>
+        </div>
+        <div class="progress-meta">
+          <span id="practice-counter">1 / 15</span>
+          <button id="btn-shuffle-toggle" class="mini-pill" title="切换顺序/随机">顺序</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="practice-progress-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <!-- 题目卡片 -->
+      <article class="question-card" id="question-card">
+        <div class="q-header">
+          <div class="q-tags">
+            <span id="q-lesson-badge" class="lesson-badge">第 1 课 · 郑伯克段于鄢</span>
+            <span id="q-num-badge" class="num-badge">01</span>
+          </div>
+          <button id="btn-bookmark-wrong" class="wrong-toggle-btn" title="加入或移出错题本">
+            ☆ 收藏错题
+          </button>
+        </div>
+
+        <!-- 文言原句区 -->
+        <div id="q-sentence" class="q-sentence"></div>
+
+        <!-- 选择模式互动区 -->
+        <div id="choice-panel" class="interaction-panel" hidden>
+          <div class="active-word-bar">
+            <span class="active-word-label">当前考点：</span>
+            <span id="choice-target-word" class="active-word-text"></span>
+            <span id="choice-word-progress" class="active-word-step"></span>
+          </div>
+          <div id="choice-options" class="choice-options"></div>
+          <div id="choice-feedback" class="feedback-banner" hidden></div>
+        </div>
+
+        <!-- 填空模式互动区 -->
+        <div id="fill-panel" class="interaction-panel" hidden>
+          <div class="fill-toolbar">
+            <span class="fill-tip">输入核心词义即可判对（支持关键词匹配）</span>
+            <button id="btn-reveal-all" class="text-link-btn">直接看答案</button>
+          </div>
+          <div id="fill-inputs-list" class="fill-inputs-list"></div>
+        </div>
+
+        <!-- 真题翻译互动区 -->
+        <div id="exam-panel" class="interaction-panel" hidden>
+          <textarea id="exam-textarea" class="exam-textarea" rows="3" placeholder="可在此试写译文，或在心里口译后点击下方「查看参考译文」核对..."></textarea>
+          <div class="exam-self-eval" id="exam-self-eval" hidden>
+            <span class="eval-label">自评掌握情况：</span>
+            <button class="eval-btn eval-good" data-eval="good">✓ 已掌握</button>
+            <button class="eval-btn eval-bad" data-eval="bad">✕ 加入错题</button>
+          </div>
+        </div>
+
+        <!-- 译文折叠区 -->
+        <div id="translation-box" class="translation-box" hidden>
+          <div class="trans-label">参考译文</div>
+          <p id="q-translation" class="trans-text"></p>
+        </div>
+      </article>
+    </main>
+
+    <!-- 练习底部固定操作栏 -->
+    <nav id="practice-bottom-bar" class="bottom-bar" hidden>
+      <button id="btn-prev" class="bar-btn bar-btn-ghost">上一题</button>
+      <button id="btn-toggle-trans" class="bar-btn bar-btn-outline">译文</button>
+      <button id="btn-primary-action" class="bar-btn bar-btn-primary">核对答案</button>
+    </nav>
+
+    <!-- 设置弹窗 -->
+    <div id="modal-settings" class="modal-backdrop" hidden>
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3>练习设置</h3>
+          <button id="btn-close-settings" class="icon-btn" aria-label="关闭">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">选择模式答对自动跳下一空</div>
+              <div class="setting-desc">答对后 0.6 秒自动切换至本句下一考点</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-auto-next" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">做完本句自动展开译文</div>
+              <div class="setting-desc">完成所有空或核对后自动展示整句参考译文</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-auto-trans" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">字号大小</div>
+              <div class="setting-desc">适配手机阅读习惯</div>
+            </div>
+            <div class="font-size-group">
+              <button class="size-btn" data-size="sm">小</button>
+              <button class="size-btn active" data-size="md">中</button>
+              <button class="size-btn" data-size="lg">大</button>
+            </div>
+          </div>
+          <hr class="modal-divider" />
+          <div class="danger-actions">
+            <button id="btn-clear-wrong" class="btn-danger-outline">清空错题本</button>
+            <button id="btn-reset-all" class="btn-danger-outline">重置全部记录</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轻提示 -->
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script src="data/lessons-part1.js"></script>
+  <script src="data/lessons-part2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
