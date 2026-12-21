@@ -3,133 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FBF8F3" />
+  <meta name="theme-color" content="#F7F5F0" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>山东专升本 · 文言文刷题本</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>山东专升本 · 文言文精研刷题本</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- 顶部栏 -->
+    <!-- 顶部毛玻璃导航栏 -->
     <header class="topbar">
       <div class="topbar-left">
-        <button id="btn-home" class="icon-btn" aria-label="返回目录" title="返回篇目目录" hidden>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <button id="btn-home" class="icon-btn" aria-label="返回首页" title="返回首页" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <div class="brand">
           <span class="seal-tag">鲁升本</span>
-          <span id="topbar-title" class="brand-title">文言文刷题本</span>
+          <span id="topbar-title" class="brand-title">文言文精研</span>
         </div>
       </div>
       <div class="topbar-right">
+        <button id="btn-theme" class="chip-btn" title="切换护眼/深色主题" aria-label="切换主题">
+          <span id="theme-icon">☀</span>
+        </button>
         <button id="btn-font" class="chip-btn" title="调节字号">A+</button>
-        <button id="btn-settings" class="icon-btn" aria-label="练习设置" title="练习设置">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <button id="btn-settings" class="icon-btn" aria-label="学习设置" title="学习设置">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- 首页：篇目与模式选择 -->
+    <!-- ==================== 首页视图 ==================== -->
     <main id="view-home" class="view-container">
-      <!-- 考纲提示与统计卡 -->
+      <!-- 顶部学习概览卡（大厂级圆环进度 + 指标） -->
       <section class="hero-card">
-        <div class="hero-top">
-          <div>
-            <p class="hero-eyebrow">山东专升本 · 大学语文 · 新考纲适配</p>
-            <h1 class="hero-title">文言文专项刷题</h1>
+        <div class="hero-main-row">
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span class="dot-live"></span>
+              山东专升本 · 大学语文新考纲
+            </div>
+            <h1 class="hero-title">文言文高分刷题</h1>
+            <p class="hero-sub">
+              <strong>13 篇</strong>精编 · <strong id="stat-total-q">266</strong> 句 · <strong id="stat-total-w">1222</strong> 考点词
+            </p>
           </div>
-          <div class="hero-badge">已更至13篇</div>
+          <div class="mastery-ring-wrap" title="全书掌握进度">
+            <svg class="mastery-ring" viewBox="0 0 72 72">
+              <circle class="ring-bg" cx="36" cy="36" r="30" />
+              <circle class="ring-fg" id="hero-ring-fg" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="stat-mastery-pct">0%</span>
+              <span class="ring-lbl">掌握</span>
+            </div>
+          </div>
         </div>
-        <p class="hero-note">
-          已按最新考纲收录 <strong>13 篇</strong>重点课文，共 <strong id="stat-total-q">0</strong> 句训练题 · <strong id="stat-total-w">0</strong> 个考点词 · <strong id="stat-total-kt">0</strong> 句重点翻译预测 · <strong id="stat-total-e">0</strong> 道历年真题。
-        </p>
 
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-num" id="stat-practiced">0</span>
-            <span class="stat-label">已练考点</span>
+        <div class="hero-kpi-strip">
+          <div class="kpi-item">
+            <span class="kpi-val" id="stat-practiced">0</span>
+            <span class="kpi-lbl">已练考点</span>
           </div>
-          <div class="stat-box">
-            <span class="stat-num" id="stat-accuracy">--</span>
-            <span class="stat-label">正确率</span>
+          <div class="kpi-divider"></div>
+          <div class="kpi-item">
+            <span class="kpi-val" id="stat-accuracy">--</span>
+            <span class="kpi-lbl">正确率</span>
           </div>
-          <div class="stat-box stat-box-warn">
-            <span class="stat-num" id="stat-wrong">0</span>
-            <span class="stat-label">错题本</span>
+          <div class="kpi-divider"></div>
+          <div class="kpi-item kpi-warn">
+            <span class="kpi-val" id="stat-wrong">0</span>
+            <span class="kpi-lbl">错题待清</span>
           </div>
         </div>
       </section>
 
-      <!-- 默认刷题模式选择 -->
-      <section class="mode-selector-card">
-        <div class="section-header">
-          <h2>选择练习模式</h2>
-          <span class="section-sub">练习中可随时切换</span>
-        </div>
-        <div class="mode-tabs" role="tablist">
-          <button class="mode-tab active" data-mode="choice" role="tab">
-            <span class="mode-icon">◉</span>
-            <span class="mode-name">选择题模式</span>
-            <span class="mode-desc">四选一速刷 · 单手友好</span>
-          </button>
-          <button class="mode-tab" data-mode="fill" role="tab">
-            <span class="mode-icon">✎</span>
-            <span class="mode-name">填空题模式</span>
-            <span class="mode-desc">手打释义 · 智能判分</span>
-          </button>
+      <!-- 刷题与复习 Bento 快捷面板 -->
+      <section class="bento-section">
+        <!-- 默认做题模式切换条 -->
+        <div class="mode-switch-bar">
+          <span class="mode-switch-label">默认做题模式</span>
+          <div class="mode-pill-group" role="tablist">
+            <button class="mode-tab active" data-mode="choice" role="tab">◉ 选择四选一</button>
+            <button class="mode-tab" data-mode="fill" role="tab">✎ 填空手写</button>
+          </div>
         </div>
 
-        <div class="quick-actions">
-          <button id="btn-start-all-random" class="btn-primary">
-            随机混刷全部 13 篇
+        <!-- 主按钮：随机混刷 -->
+        <button id="btn-start-all-random" class="cta-hero-btn">
+          <div class="cta-hero-left">
+            <span class="cta-hero-title">随机混刷全部 13 篇</span>
+            <span class="cta-hero-desc">智能抽题 · 覆盖全部重点实词虚词</span>
+          </div>
+          <span class="cta-hero-arrow">→</span>
+        </button>
+
+        <!-- 2x2 Bento 功能卡片 -->
+        <div class="bento-grid">
+          <button id="btn-start-review" class="bento-card bento-emerald">
+            <div class="bento-top">
+              <span class="bento-icon">📖</span>
+              <span class="bento-tag">全新</span>
+            </div>
+            <div class="bento-title">精读复习模式</div>
+            <div class="bento-desc">遮词背诵 · 逐句精讲</div>
           </button>
-          <button id="btn-start-keytrans" class="btn-accent">
-            🔥 重点翻译预测 · 大概率考 (<span id="keytrans-btn-count">0</span>)
+
+          <button id="btn-start-keytrans" class="bento-card bento-amber">
+            <div class="bento-top">
+              <span class="bento-icon">🔥</span>
+              <span class="bento-count" id="keytrans-btn-count">67</span>
+            </div>
+            <div class="bento-title">重点翻译预测</div>
+            <div class="bento-desc">画横线未考 · 大概率考</div>
           </button>
-          <button id="btn-start-wrong" class="btn-secondary">
-            错题本重练 (<span id="wrong-btn-count">0</span>)
+
+          <button id="btn-start-wrong" class="bento-card bento-rose">
+            <div class="bento-top">
+              <span class="bento-icon">✕</span>
+              <span class="bento-count" id="wrong-btn-count">0</span>
+            </div>
+            <div class="bento-title">错题本重练</div>
+            <div class="bento-desc">自动收录 · 考前清零</div>
           </button>
-          <button id="btn-start-exams" class="btn-outline">
-            历年真题·低频 (<span id="exam-btn-count">0</span>)
+
+          <button id="btn-start-exams" class="bento-card bento-slate">
+            <div class="bento-top">
+              <span class="bento-icon">📌</span>
+              <span class="bento-count" id="exam-btn-count">46</span>
+            </div>
+            <div class="bento-title">历年真题 · 低频</div>
+            <div class="bento-desc">已考原句 · 大概率不考</div>
           </button>
         </div>
       </section>
 
-      <!-- 按篇目练习 -->
+      <!-- 篇目库：分类标签筛选 -->
       <section class="lessons-section">
-        <div class="section-header">
-          <h2>历史散文</h2>
-          <span class="section-sub">6 篇 · 《左传》《国语》《战国策》</span>
+        <div class="library-header">
+          <h2>考纲篇目库</h2>
+          <div class="cat-tabs" id="home-cat-tabs">
+            <button class="cat-tab active" data-cat="all">全部 13</button>
+            <button class="cat-tab" data-cat="历史散文">历史 6</button>
+            <button class="cat-tab" data-cat="诸子散文">诸子 6</button>
+            <button class="cat-tab" data-cat="秦汉散文">秦汉 1</button>
+          </div>
         </div>
-        <div id="list-history" class="lesson-grid"></div>
-
-        <div class="section-header" style="margin-top: 22px;">
-          <h2>诸子散文</h2>
-          <span class="section-sub">6 篇 · 《论语》《庄子》《孟子》《荀子》</span>
-        </div>
-        <div id="list-zhuzi" class="lesson-grid"></div>
-
-        <div class="section-header" style="margin-top: 22px;">
-          <h2>秦汉散文</h2>
-          <span class="section-sub">1 篇 · 《史记·李斯列传》</span>
-        </div>
-        <div id="list-qinhan" class="lesson-grid"></div>
+        <div id="lesson-list-container" class="lesson-grid"></div>
       </section>
 
       <footer class="home-footer">
-        所有进度与错题自动保存在本机浏览器 · 画横线句=大概率考翻译 · 标年份句=历年真题（大概率不考）
+        进度自动保存至本机 · 🔥画横线=大概率考翻译 · 📌标年份=历年真题(低频)
       </footer>
     </main>
 
-    <!-- 练习视图 -->
+    <!-- ==================== 练习视图 ==================== -->
     <main id="view-practice" class="view-container practice-view" hidden>
       <!-- 顶部模式切换条 + 进度 -->
       <div class="practice-subbar">
         <div class="segmented-control" id="practice-mode-switch">
           <button class="seg-btn active" data-mode="choice">选择</button>
           <button class="seg-btn" data-mode="fill">填空</button>
-          <button class="seg-btn" data-mode="keytrans">重点翻译</button>
+          <button class="seg-btn" data-mode="keytrans">重点译</button>
           <button class="seg-btn" data-mode="exam">真题</button>
+          <button class="seg-btn" data-mode="review">复习</button>
         </div>
         <div class="progress-meta">
           <span id="practice-counter">1 / 15</span>
@@ -150,7 +187,7 @@
             <span id="q-priority-badge" class="priority-badge" hidden></span>
           </div>
           <button id="btn-bookmark-wrong" class="wrong-toggle-btn" title="加入或移出错题本">
-            ☆ 收藏错题
+            ☆ 错题
           </button>
         </div>
 
@@ -162,7 +199,7 @@
         <!-- 选择模式互动区 -->
         <div id="choice-panel" class="interaction-panel" hidden>
           <div class="active-word-bar">
-            <span class="active-word-label">当前考点：</span>
+            <span class="active-word-label">当前考点</span>
             <span id="choice-target-word" class="active-word-text"></span>
             <span id="choice-word-progress" class="active-word-step"></span>
           </div>
@@ -173,19 +210,19 @@
         <!-- 填空模式互动区 -->
         <div id="fill-panel" class="interaction-panel" hidden>
           <div class="fill-toolbar">
-            <span class="fill-tip">输入核心词义即可判对（支持关键词匹配）</span>
+            <span class="fill-tip">输入核心词义即可判对（支持模糊匹配）</span>
             <button id="btn-reveal-all" class="text-link-btn">直接看答案</button>
           </div>
           <div id="fill-inputs-list" class="fill-inputs-list"></div>
         </div>
 
-        <!-- 真题翻译互动区 -->
+        <!-- 重点翻译 / 真题翻译互动区 -->
         <div id="exam-panel" class="interaction-panel" hidden>
           <textarea id="exam-textarea" class="exam-textarea" rows="3" placeholder="可在此试写译文，或在心里口译后点击下方「查看参考译文」核对..."></textarea>
           <div class="exam-self-eval" id="exam-self-eval" hidden>
-            <span class="eval-label">自评掌握情况：</span>
+            <span class="eval-label">掌握自评：</span>
             <button class="eval-btn eval-good" data-eval="good">✓ 已掌握</button>
-            <button class="eval-btn eval-bad" data-eval="bad">✕ 加入错题</button>
+            <button class="eval-btn eval-bad" data-eval="bad">✕ 收录错题</button>
           </div>
         </div>
 
@@ -198,6 +235,31 @@
       </article>
     </main>
 
+    <!-- ==================== 精读复习模式视图 ==================== -->
+    <main id="view-review" class="view-container review-view" hidden>
+      <!-- 横向篇目速切条 -->
+      <div class="review-lesson-strip" id="review-lesson-strip"></div>
+
+      <!-- 复习筛选 + 背诵遮盖控制栏 -->
+      <div class="review-toolbar-card">
+        <div class="review-filter-row" id="review-filter-tabs">
+          <button class="r-filter-btn active" data-filter="all">全部句子</button>
+          <button class="r-filter-btn" data-filter="key">🔥 大概率考</button>
+          <button class="r-filter-btn" data-filter="noexam">去真题</button>
+          <button class="r-filter-btn" data-filter="wrong">仅错题</button>
+        </div>
+        <div class="review-mask-row">
+          <span class="mask-hint">背诵自测：</span>
+          <button id="btn-mask-words" class="mask-toggle-btn">遮盖词义</button>
+          <button id="btn-mask-trans" class="mask-toggle-btn">遮盖译文</button>
+          <span class="review-count-meta" id="review-count-meta">0 句</span>
+        </div>
+      </div>
+
+      <!-- 复习卡片列表 -->
+      <div id="review-cards-list" class="review-cards-list"></div>
+    </main>
+
     <!-- 练习底部固定操作栏 -->
     <nav id="practice-bottom-bar" class="bottom-bar" hidden>
       <button id="btn-prev" class="bar-btn bar-btn-ghost">上一题</button>
@@ -205,18 +267,49 @@
       <button id="btn-primary-action" class="bar-btn bar-btn-primary">核对答案</button>
     </nav>
 
+    <!-- 复习模式底部固定操作栏 -->
+    <nav id="review-bottom-bar" class="bottom-bar review-bottom-bar" hidden>
+      <div class="review-bar-info">
+        <span class="review-bar-title" id="review-bar-lesson">第 1 课</span>
+        <span class="review-bar-sub" id="review-bar-progress">已掌握 0 / 15 句</span>
+      </div>
+      <button id="btn-review-to-practice" class="bar-btn bar-btn-primary">去刷本课 →</button>
+    </nav>
+
     <!-- 设置弹窗 -->
     <div id="modal-settings" class="modal-backdrop" hidden>
       <div class="modal-sheet">
         <div class="modal-header">
-          <h3>练习设置</h3>
+          <h3>学习与外观设置</h3>
           <button id="btn-close-settings" class="icon-btn" aria-label="关闭">✕</button>
         </div>
         <div class="modal-body">
           <div class="setting-row">
             <div>
+              <div class="setting-title">阅读主题</div>
+              <div class="setting-desc">宣纸白 / 护眼暖黄 / 深夜暗黑</div>
+            </div>
+            <div class="font-size-group">
+              <button class="theme-btn active" data-theme="paper">白</button>
+              <button class="theme-btn" data-theme="sepia">护眼</button>
+              <button class="theme-btn" data-theme="dark">暗黑</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">字号大小</div>
+              <div class="setting-desc">适配手机单手阅读</div>
+            </div>
+            <div class="font-size-group">
+              <button class="size-btn" data-size="sm">小</button>
+              <button class="size-btn active" data-size="md">中</button>
+              <button class="size-btn" data-size="lg">大</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
               <div class="setting-title">选择模式答对自动跳下一空</div>
-              <div class="setting-desc">答对后 0.6 秒自动切换至本句下一考点</div>
+              <div class="setting-desc">答对后 0.55 秒自动切换下一考点</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="opt-auto-next" checked />
@@ -226,23 +319,12 @@
           <div class="setting-row">
             <div>
               <div class="setting-title">做完本句自动展开译文</div>
-              <div class="setting-desc">完成所有空或核对后自动展示整句参考译文</div>
+              <div class="setting-desc">完成所有空或核对后展示参考译文</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="opt-auto-trans" checked />
               <span class="slider"></span>
             </label>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-title">字号大小</div>
-              <div class="setting-desc">适配手机阅读习惯</div>
-            </div>
-            <div class="font-size-group">
-              <button class="size-btn" data-size="sm">小</button>
-              <button class="size-btn active" data-size="md">中</button>
-              <button class="size-btn" data-size="lg">大</button>
-            </div>
           </div>
           <hr class="modal-divider" />
           <div class="danger-actions">
