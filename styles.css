@@ -322,11 +322,12 @@ button {
   gap: 8px;
 }
 
-.quick-actions .btn-primary {
+.quick-actions .btn-primary,
+.quick-actions .btn-accent {
   grid-column: 1 / -1;
 }
 
-.btn-primary, .btn-secondary, .btn-outline {
+.btn-primary, .btn-accent, .btn-secondary, .btn-outline {
   height: 44px;
   border-radius: var(--radius-md);
   font-size: 14px;
@@ -337,7 +338,7 @@ button {
   transition: transform 0.1s, opacity 0.15s;
 }
 
-.btn-primary:active, .btn-secondary:active, .btn-outline:active {
+.btn-primary:active, .btn-accent:active, .btn-secondary:active, .btn-outline:active {
   transform: scale(0.98);
 }
 
@@ -345,6 +346,12 @@ button {
   background: var(--accent-red);
   color: #FFF;
   box-shadow: 0 4px 12px rgba(158, 42, 43, 0.22);
+}
+
+.btn-accent {
+  background: #FFF6E6;
+  color: #B45309;
+  border: 1.5px solid #F59E0B;
 }
 
 .btn-secondary {
@@ -464,12 +471,13 @@ button {
 }
 
 .seg-btn {
-  padding: 6px 10px;
+  padding: 6px 8px;
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-sub);
   border-radius: 8px;
   transition: all 0.15s;
+  white-space: nowrap;
 }
 
 .seg-btn.active {
@@ -555,6 +563,77 @@ button {
   background: var(--bg-soft);
   padding: 3px 8px;
   border-radius: 6px;
+}
+
+.priority-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.badge-key-trans {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #F59E0B;
+}
+
+.badge-exam-low {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #CBD5E1;
+}
+
+.q-note-banner {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.q-note-banner.note-key {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.q-note-banner.note-low {
+  background: #F8FAFC;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+}
+
+.q-sentence.is-key-trans {
+  border-left: 4px solid #D97706;
+  background: #FFFDF7;
+}
+
+.q-sentence.is-exam-low {
+  border-left: 4px solid #94A3B8;
+}
+
+.lesson-key-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 1px 6px;
+  border-radius: 5px;
+  margin-left: 4px;
+}
+
+.key-words-box {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-sub);
+}
+
+.key-words-box strong {
+  color: var(--accent-blue);
 }
 
 .wrong-toggle-btn {

@@ -38,10 +38,10 @@
             <p class="hero-eyebrow">山东专升本 · 大学语文 · 新考纲适配</p>
             <h1 class="hero-title">文言文专项刷题</h1>
           </div>
-          <div class="hero-badge">已删2篇旧纲</div>
+          <div class="hero-badge">已更至13篇</div>
         </div>
         <p class="hero-note">
-          已按最新考纲剔除《邹忌讽齐王纳谏》《秋水》，保留 <strong>10 篇</strong>重点课文，共 <strong id="stat-total-q">167</strong> 句训练题 · <strong id="stat-total-w">0</strong> 个考点词 · <strong id="stat-total-e">31</strong> 道历年真题。
+          已按最新考纲收录 <strong>13 篇</strong>重点课文，共 <strong id="stat-total-q">0</strong> 句训练题 · <strong id="stat-total-w">0</strong> 个考点词 · <strong id="stat-total-kt">0</strong> 句重点翻译预测 · <strong id="stat-total-e">0</strong> 道历年真题。
         </p>
 
         <div class="stats-grid">
@@ -81,13 +81,16 @@
 
         <div class="quick-actions">
           <button id="btn-start-all-random" class="btn-primary">
-            随机混刷全部 10 篇
+            随机混刷全部 13 篇
+          </button>
+          <button id="btn-start-keytrans" class="btn-accent">
+            🔥 重点翻译预测 · 大概率考 (<span id="keytrans-btn-count">0</span>)
           </button>
           <button id="btn-start-wrong" class="btn-secondary">
             错题本重练 (<span id="wrong-btn-count">0</span>)
           </button>
           <button id="btn-start-exams" class="btn-outline">
-            历年真题翻译 (<span id="exam-btn-count">31</span>)
+            历年真题·低频 (<span id="exam-btn-count">0</span>)
           </button>
         </div>
       </section>
@@ -102,13 +105,19 @@
 
         <div class="section-header" style="margin-top: 22px;">
           <h2>诸子散文</h2>
-          <span class="section-sub">4 篇 · 《论语》《庄子》《孟子》</span>
+          <span class="section-sub">6 篇 · 《论语》《庄子》《孟子》《荀子》</span>
         </div>
         <div id="list-zhuzi" class="lesson-grid"></div>
+
+        <div class="section-header" style="margin-top: 22px;">
+          <h2>秦汉散文</h2>
+          <span class="section-sub">1 篇 · 《史记·李斯列传》</span>
+        </div>
+        <div id="list-qinhan" class="lesson-grid"></div>
       </section>
 
       <footer class="home-footer">
-        所有进度与错题自动保存在本机浏览器 · 考纲新增《庖丁解牛》《许行》待补充题库
+        所有进度与错题自动保存在本机浏览器 · 画横线句=大概率考翻译 · 标年份句=历年真题（大概率不考）
       </footer>
     </main>
 
@@ -117,9 +126,10 @@
       <!-- 顶部模式切换条 + 进度 -->
       <div class="practice-subbar">
         <div class="segmented-control" id="practice-mode-switch">
-          <button class="seg-btn active" data-mode="choice">选择模式</button>
-          <button class="seg-btn" data-mode="fill">填空模式</button>
-          <button class="seg-btn" data-mode="exam">真题翻译</button>
+          <button class="seg-btn active" data-mode="choice">选择</button>
+          <button class="seg-btn" data-mode="fill">填空</button>
+          <button class="seg-btn" data-mode="keytrans">重点翻译</button>
+          <button class="seg-btn" data-mode="exam">真题</button>
         </div>
         <div class="progress-meta">
           <span id="practice-counter">1 / 15</span>
@@ -137,11 +147,14 @@
           <div class="q-tags">
             <span id="q-lesson-badge" class="lesson-badge">第 1 课 · 郑伯克段于鄢</span>
             <span id="q-num-badge" class="num-badge">01</span>
+            <span id="q-priority-badge" class="priority-badge" hidden></span>
           </div>
           <button id="btn-bookmark-wrong" class="wrong-toggle-btn" title="加入或移出错题本">
             ☆ 收藏错题
           </button>
         </div>
+
+        <div id="q-note-banner" class="q-note-banner" hidden></div>
 
         <!-- 文言原句区 -->
         <div id="q-sentence" class="q-sentence"></div>
@@ -180,6 +193,7 @@
         <div id="translation-box" class="translation-box" hidden>
           <div class="trans-label">参考译文</div>
           <p id="q-translation" class="trans-text"></p>
+          <div id="q-key-words" class="key-words-box" hidden></div>
         </div>
       </article>
     </main>
@@ -245,6 +259,7 @@
 
   <script src="data/lessons-part1.js"></script>
   <script src="data/lessons-part2.js"></script>
+  <script src="data/lessons-part3.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

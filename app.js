@@ -5,21 +5,31 @@
   const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮"];
   const OPTION_KEYS = ["A", "B", "C", "D"];
 
-  // 合并新考纲 10 篇课文数据
+  // 合并新考纲 13 篇课文数据
   const LESSONS = []
     .concat(window.WENYAN_DATA_PART1 || [])
-    .concat(window.WENYAN_DATA_PART2 || []);
+    .concat(window.WENYAN_DATA_PART2 || [])
+    .concat(window.WENYAN_DATA_PART3 || []);
 
   // 构建全局释义池（用于选择题智能干扰项）
   const ALL_WORDS_POOL = [];
   const ALL_QUESTIONS = [];
+  const ALL_KEY_TRANS = [];
   const ALL_EXAMS = [];
 
   LESSONS.forEach((lesson) => {
-    lesson.questions.forEach((q, qIdx) => {
+    lesson._items = [];
+    lesson._keyTrans = [];
+    lesson._exams = [];
+
+    lesson.questions.forEach((q) => {
       const blanks = [];
+      let plainText = "";
       q.parts.forEach((p) => {
-        if (typeof p === "object" && p.w && p.a) {
+        if (typeof p === "string") {
+          plainText += p;
+        } else if (typeof p === "object" && p.w && p.a) {
+          plainText += p.w;
           blanks.push({ w: p.w, a: p.a });
           ALL_WORDS_POOL.push({ w: p.w, a: p.a, lessonId: lesson.id });
         }
@@ -33,12 +43,20 @@
         source: lesson.source,
         num: q.num,
         parts: q.parts,
+        plainText,
         blanks,
+        isKeyTrans: !!q.isKeyTrans,
+        keyTransNote: q.keyTransNote || "",
+        examYear: q.examYear || "",
         translation: q.translation
       };
       ALL_QUESTIONS.push(item);
-      lesson._items = lesson._items || [];
       lesson._items.push(item);
+      // 画横线且未标真题年份 -> 高频重点预测翻译（大概率考）
+      if (item.isKeyTrans && !item.examYear) {
+        ALL_KEY_TRANS.push(item);
+        lesson._keyTrans.push(item);
+      }
     });
 
     (lesson.exams || []).forEach((ex, eIdx) => {
@@ -54,7 +72,6 @@
         translation: ex.translation
       };
       ALL_EXAMS.push(exItem);
-      lesson._exams = lesson._exams || [];
       lesson._exams.push(exItem);
     });
   });
@@ -133,15 +150,19 @@
     practiceBottomBar: $("practice-bottom-bar"),
     statTotalQ: $("stat-total-q"),
     statTotalW: $("stat-total-w"),
+    statTotalKt: $("stat-total-kt"),
     statTotalE: $("stat-total-e"),
     statPracticed: $("stat-practiced"),
     statAccuracy: $("stat-accuracy"),
     statWrong: $("stat-wrong"),
+    keytransBtnCount: $("keytrans-btn-count"),
     wrongBtnCount: $("wrong-btn-count"),
     examBtnCount: $("exam-btn-count"),
     listHistory: $("list-history"),
     listZhuzi: $("list-zhuzi"),
+    listQinhan: $("list-qinhan"),
     btnStartAllRandom: $("btn-start-all-random"),
+    btnStartKeytrans: $("btn-start-keytrans"),
     btnStartWrong: $("btn-start-wrong"),
     btnStartExams: $("btn-start-exams"),
     practiceModeSwitch: $("practice-mode-switch"),
@@ -150,6 +171,8 @@
     practiceProgressBar: $("practice-progress-bar"),
     qLessonBadge: $("q-lesson-badge"),
     qNumBadge: $("q-num-badge"),
+    qPriorityBadge: $("q-priority-badge"),
+    qNoteBanner: $("q-note-banner"),
     btnBookmarkWrong: $("btn-bookmark-wrong"),
     qSentence: $("q-sentence"),
     choicePanel: $("choice-panel"),
@@ -165,6 +188,7 @@
     examSelfEval: $("exam-self-eval"),
     translationBox: $("translation-box"),
     qTranslation: $("q-translation"),
+    qKeyWords: $("q-key-words"),
     btnPrev: $("btn-prev"),
     btnToggleTrans: $("btn-toggle-trans"),
     btnPrimaryAction: $("btn-primary-action"),
@@ -302,6 +326,7 @@
     // 统计数据
     el.statTotalQ.textContent = ALL_QUESTIONS.length;
     el.statTotalW.textContent = ALL_WORDS_POOL.length;
+    el.statTotalKt.textContent = ALL_KEY_TRANS.length;
     el.statTotalE.textContent = ALL_EXAMS.length;
 
     const practiced = store.stats.totalAttempts;
@@ -311,6 +336,7 @@
 
     const wrongCount = Object.keys(store.wrongBook).length;
     el.statWrong.textContent = wrongCount;
+    el.keytransBtnCount.textContent = ALL_KEY_TRANS.length;
     el.wrongBtnCount.textContent = wrongCount;
     el.examBtnCount.textContent = ALL_EXAMS.length;
 
@@ -322,17 +348,22 @@
     // 渲染篇目列表
     el.listHistory.innerHTML = "";
     el.listZhuzi.innerHTML = "";
+    el.listQinhan.innerHTML = "";
 
     LESSONS.forEach((lesson) => {
       const total = lesson._items.length;
       const done = lesson._items.filter((it) => store.mastered[it.uid]).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const ktCount = (lesson._keyTrans || []).length;
+      const ktPill = ktCount > 0 ? `<span class="lesson-key-pill">🔥重点译${ktCount}</span>` : "";
 
       const card = document.createElement("button");
       card.className = "lesson-card";
       card.innerHTML = `
         <div class="lesson-card-top">
-          <span class="lesson-num-pill">第 ${lesson.lessonNum} 课</span>
+          <div>
+            <span class="lesson-num-pill">第 ${lesson.lessonNum} 课</span>${ktPill}
+          </div>
           <span class="lesson-source">${lesson.source}</span>
         </div>
         <div class="lesson-title">${lesson.title}</div>
@@ -355,6 +386,8 @@
 
       if (lesson.category === "历史散文") {
         el.listHistory.appendChild(card);
+      } else if (lesson.category === "秦汉散文") {
+        el.listQinhan.appendChild(card);
       } else {
         el.listZhuzi.appendChild(card);
       }
@@ -402,12 +435,23 @@
       } else {
         items = ALL_EXAMS.slice();
       }
+    } else if (session.mode === "keytrans") {
+      if (session.scopeType === "lesson" && session.scopeLessonId) {
+        const lesson = LESSONS.find((l) => l.id === session.scopeLessonId);
+        items = lesson ? (lesson._keyTrans || []).slice() : [];
+      } else if (session.scopeType === "wrong") {
+        items = ALL_KEY_TRANS.filter((q) => store.wrongBook[q.uid]);
+      } else {
+        items = ALL_KEY_TRANS.slice();
+      }
     } else {
       if (session.scopeType === "lesson" && session.scopeLessonId) {
         const lesson = LESSONS.find((l) => l.id === session.scopeLessonId);
         items = lesson ? (lesson._items || []).slice() : [];
       } else if (session.scopeType === "wrong") {
         items = ALL_QUESTIONS.filter((q) => store.wrongBook[q.uid]);
+      } else if (session.scopeType === "keytrans") {
+        items = ALL_KEY_TRANS.slice();
       } else {
         items = ALL_QUESTIONS.slice();
       }
@@ -422,10 +466,12 @@
       el.topbarTitle.textContent = lesson ? lesson.title : "篇目练习";
     } else if (session.scopeType === "wrong") {
       el.topbarTitle.textContent = "错题本重练";
+    } else if (session.scopeType === "keytrans") {
+      el.topbarTitle.textContent = "重点翻译预测";
     } else if (session.scopeType === "exam") {
-      el.topbarTitle.textContent = "历年真题翻译";
+      el.topbarTitle.textContent = "历年真题 · 低频";
     } else {
-      el.topbarTitle.textContent = "全部 10 篇混刷";
+      el.topbarTitle.textContent = "全部 13 篇混刷";
     }
 
     // 同步顶部模式切换按钮
@@ -458,10 +504,51 @@
     el.qLessonBadge.textContent = `第 ${item.lessonNum} 课 · ${item.lessonTitle}`;
     el.qNumBadge.textContent = item.type === "exam" ? `${item.year} 真题` : `题 ${item.num}`;
 
+    // 高频重点翻译 / 真题低频 徽章与提示条
+    const isPastExam = item.type === "exam" || !!item.examYear;
+    const isHighProbKey = !isPastExam && !!item.isKeyTrans;
+
+    el.qSentence.classList.toggle("is-key-trans", isHighProbKey);
+    el.qSentence.classList.toggle("is-exam-low", isPastExam);
+
+    if (isHighProbKey) {
+      el.qPriorityBadge.hidden = false;
+      el.qPriorityBadge.className = "priority-badge badge-key-trans";
+      el.qPriorityBadge.textContent = "🔥 重点翻译 · 大概率考";
+    } else if (isPastExam) {
+      const yr = item.year || item.examYear;
+      el.qPriorityBadge.hidden = false;
+      el.qPriorityBadge.className = "priority-badge badge-exam-low";
+      el.qPriorityBadge.textContent = `📌 ${yr}真题 · 大概率不考`;
+    } else {
+      el.qPriorityBadge.hidden = true;
+    }
+
+    if (isHighProbKey && item.keyTransNote) {
+      el.qNoteBanner.hidden = false;
+      el.qNoteBanner.className = "q-note-banner note-key";
+      el.qNoteBanner.textContent = item.keyTransNote;
+    } else if (session.mode === "exam" || (isPastExam && session.mode !== "choice" && session.mode !== "fill")) {
+      el.qNoteBanner.hidden = false;
+      el.qNoteBanner.className = "q-note-banner note-low";
+      el.qNoteBanner.textContent = "提示：标年份句子为历年真题，原句再考概率较低；可优先攻克「重点翻译」未考画横线句。";
+    } else {
+      el.qNoteBanner.hidden = true;
+    }
+
     updateBookmarkBtn(item.uid);
 
     // 译文区重置
     el.qTranslation.textContent = item.translation || "";
+    if (session.mode === "keytrans" && item.blanks && item.blanks.length > 0) {
+      el.qKeyWords.hidden = false;
+      el.qKeyWords.innerHTML =
+        "<strong>重点字词：</strong>" +
+        item.blanks.map((b) => `<strong>${escapeHtml(b.w)}</strong>（${escapeHtml(b.a)}）`).join("；");
+    } else {
+      el.qKeyWords.hidden = true;
+      el.qKeyWords.innerHTML = "";
+    }
     el.translationBox.hidden = true;
     el.btnToggleTrans.textContent = "译文";
 
@@ -469,11 +556,12 @@
     el.btnPrev.disabled = session.index === 0;
 
     // 切换面板
+    const isTransMode = session.mode === "exam" || session.mode === "keytrans";
     el.choicePanel.hidden = session.mode !== "choice";
     el.fillPanel.hidden = session.mode !== "fill";
-    el.examPanel.hidden = session.mode !== "exam";
+    el.examPanel.hidden = !isTransMode;
 
-    if (session.mode === "exam") {
+    if (isTransMode) {
       renderExamQuestion(item);
     } else if (session.mode === "choice") {
       renderSentence(item);
@@ -771,9 +859,9 @@
     updatePrimaryActionBtn();
   }
 
-  // 渲染历年真题翻译面板
+  // 渲染历年真题 / 重点预测翻译面板
   function renderExamQuestion(item) {
-    el.qSentence.textContent = item.text;
+    el.qSentence.textContent = item.type === "exam" ? item.text : item.plainText;
     el.examTextarea.value = "";
     el.examSelfEval.hidden = true;
   }
@@ -782,7 +870,7 @@
     session.transVisible = visible;
     el.translationBox.hidden = !visible;
     el.btnToggleTrans.textContent = visible ? "收起译文" : "译文";
-    if (session.mode === "exam" && visible) {
+    if ((session.mode === "exam" || session.mode === "keytrans") && visible) {
       el.examSelfEval.hidden = false;
     }
   }
@@ -846,6 +934,10 @@
       startPractice({ scopeType: "all", mode: store.preferredMode, shuffled: true });
     });
 
+    el.btnStartKeytrans.addEventListener("click", () => {
+      startPractice({ scopeType: "keytrans", mode: "keytrans", shuffled: false });
+    });
+
     el.btnStartWrong.addEventListener("click", () => {
       startPractice({ scopeType: "wrong", mode: store.preferredMode, shuffled: false });
     });
@@ -873,18 +965,27 @@
       btn.addEventListener("click", () => {
         const newMode = btn.dataset.mode;
         if (newMode === session.mode) return;
-        const wasExam = session.mode === "exam";
-        const isNowExam = newMode === "exam";
+        const prevMode = session.mode;
+        const needRebuild =
+          (prevMode === "exam") !== (newMode === "exam") ||
+          (prevMode === "keytrans") !== (newMode === "keytrans");
+
         session.mode = newMode;
-        if (newMode !== "exam") {
+        if (newMode === "choice" || newMode === "fill") {
           store.preferredMode = newMode;
           saveStore();
         }
-        if (wasExam !== isNowExam) {
+        if (needRebuild) {
           buildQueue();
           if (session.queue.length === 0) {
-            showToast(isNowExam ? "当前范围暂无真题" : "当前范围暂无训练题");
-            session.mode = wasExam ? "exam" : store.preferredMode;
+            const msg =
+              newMode === "exam"
+                ? "当前范围暂无真题"
+                : newMode === "keytrans"
+                  ? "本课暂无画横线重点预测翻译句"
+                  : "当前范围暂无训练题";
+            showToast(msg);
+            session.mode = prevMode;
             buildQueue();
             return;
           }
@@ -968,7 +1069,7 @@
         } else {
           goNextQuestion();
         }
-      } else if (session.mode === "exam") {
+      } else if (session.mode === "exam" || session.mode === "keytrans") {
         if (!session.transVisible) {
           setTranslationVisible(true);
           updatePrimaryActionBtn();
