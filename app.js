@@ -5,7 +5,7 @@
   const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮"];
   const OPTION_KEYS = ["A", "B", "C", "D"];
 
-  // 合并新考纲 20 篇课文数据
+  // 合并新考纲 22 篇课文数据
   const LESSONS = []
     .concat(window.WENYAN_DATA_PART1 || [])
     .concat(window.WENYAN_DATA_PART2 || [])
