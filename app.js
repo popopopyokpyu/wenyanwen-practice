@@ -5,11 +5,12 @@
   const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮"];
   const OPTION_KEYS = ["A", "B", "C", "D"];
 
-  // 合并新考纲 13 篇课文数据
+  // 合并新考纲 17 篇课文数据
   const LESSONS = []
     .concat(window.WENYAN_DATA_PART1 || [])
     .concat(window.WENYAN_DATA_PART2 || [])
-    .concat(window.WENYAN_DATA_PART3 || []);
+    .concat(window.WENYAN_DATA_PART3 || [])
+    .concat(window.WENYAN_DATA_PART4 || []);
 
   // 构建全局数据池
   const ALL_WORDS_POOL = [];
@@ -706,7 +707,7 @@
     } else if (session.scopeType === "exam") {
       el.topbarTitle.textContent = "历年真题 · 低频";
     } else {
-      el.topbarTitle.textContent = "全部 13 篇混刷";
+      el.topbarTitle.textContent = "全部 17 篇混刷";
     }
 
     el.practiceModeSwitch.querySelectorAll(".seg-btn").forEach((btn) => {
